@@ -12,6 +12,10 @@ updates:
       # Minor and patch bumps land as one PR; majors stay separate for review.
       minor-and-patch:
         update-types: ["minor", "patch"]
+      # vitest and its plugins pin each other exactly: bump them in one PR,
+      # or neither can install.
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
     commit-message:
       prefix: "chore(deps)"
     # Majors held on purpose. Remove each rule once its upgrade lands.
