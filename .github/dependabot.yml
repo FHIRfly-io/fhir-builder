@@ -1,0 +1,35 @@
+# Weekly version-update pull requests. Each one runs the CI workflow
+# before it can merge.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # Minor and patch bumps land as one PR; majors stay separate for review.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore(deps)"
+    # Majors held on purpose. Remove each rule once its upgrade lands.
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (peer <6.1.0).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Node types track the lowest supported Node (22), not the newest.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(ci)"
